@@ -1,5 +1,4 @@
 import Foundation
-import FoundationXML
 
 public struct XMLNode: Sendable {
     public let name: String

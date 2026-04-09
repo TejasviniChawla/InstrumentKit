@@ -150,20 +150,21 @@ private extension XCTraceAnalyzer {
         let haystack = ([sample.elementName, sample.path, sample.label] + sample.attributes.keys + sample.attributes.values)
             .joined(separator: " ")
             .lowercased()
+        let hasTiming = sample.durationMS != nil
 
         if haystack.contains("view.body") || haystack.contains(".body") || haystack.contains("view body") || haystack.contains("swiftui body") {
             return .viewBody
         }
 
-        if haystack.contains("hitch") || haystack.contains("hang") {
+        if hasTiming && (haystack.contains("hitch") || haystack.contains("hang")) {
             return .hitchMarker
         }
 
-        if haystack.contains("frame") || haystack.contains("display") || haystack.contains("vsync") || haystack.contains("render") {
+        if hasTiming && (haystack.contains("frame") || haystack.contains("display") || haystack.contains("vsync") || haystack.contains("render")) {
             return .frame
         }
 
-        if haystack.contains("update") || haystack.contains("diff") || haystack.contains("recompute") || haystack.contains("invalidate") {
+        if sample.updateCount != nil || (hasTiming && (haystack.contains("update") || haystack.contains("diff") || haystack.contains("recompute") || haystack.contains("invalidate"))) {
             return .update
         }
 
