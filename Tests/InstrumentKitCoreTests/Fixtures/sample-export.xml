@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trace>
+  <metadata>
+    <screen name="HomeScreen" />
+  </metadata>
+  <run>
+    <frames screen="HomeScreen">
+      <frame index="1" start-ms="0" duration-ms="8.1" />
+      <frame index="2" start-ms="16.67" duration-ms="12.4" />
+      <frame index="3" start-ms="33.34" duration-ms="22.5" />
+      <frame index="4" start-ms="50.01" duration-ms="18.7" />
+      <frame index="5" start-ms="66.68" duration-ms="11.0" />
+    </frames>
+    <swiftui-updates screen="HomeScreen" action="tap-favorite">
+      <view-body name="LandmarkListItemView.body" start-ms="30" duration-ms="19.4" />
+      <view-body name="LandmarkListItemView.body" start-ms="31" duration-ms="21.8" />
+      <view-body name="LandmarkListItemView.body" start-ms="32" duration-ms="17.1" />
+      <view-body name="LandmarkListItemView.body" start-ms="33" duration-ms="18.3" />
+      <view-body name="LandmarkMapView.body" start-ms="35" duration-ms="9.4" />
+      <update name="LandmarkListItemView unnecessary updates" count="47" action="tap-favorite" />
+    </swiftui-updates>
+    <frames screen="DetailScreen">
+      <frame index="1" start-ms="100" duration-ms="10.0" />
+      <frame index="2" start-ms="116.67" duration-ms="15.2" />
+      <frame index="3" start-ms="133.34" duration-ms="28.9" />
+    </frames>
+    <swiftui-updates screen="DetailScreen" action="push-detail">
+      <view-body name="DetailHeroView.body" start-ms="130" duration-ms="26.0" />
+      <view-body name="RelatedLandmarkCardView.body" start-ms="132" duration-ms="12.2" />
+    </swiftui-updates>
+  </run>
+</trace>

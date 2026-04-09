@@ -1,0 +1,38 @@
+name: Hitch Check
+
+on:
+  push:
+    branches:
+      - main
+      - 'codex/**'
+  pull_request:
+
+jobs:
+  hitch-check:
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test
+
+      - name: Analyze Fixture
+        run: |
+          swift run instrumentkit analyze \
+            --input Tests/InstrumentKitCoreTests/Fixtures/sample-export.xml \
+            --deadline-ms 16 \
+            --format json \
+            --fail-above-rate 0.50 > hitch-report.json
+
+      - name: Upload Hitch Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: hitch-report
+          path: hitch-report.json
